@@ -108,6 +108,28 @@ The distinction is subtle but important.
 
 The external machines become concrete Kubernetes endpoints.
 
+This matters especially when the external backend is replicated.
+
+An `ExternalName` can point to a hostname that returns several addresses, but Kubernetes does not turn those addresses into individually visible backends. DNS resolution and any balancing behavior remain the responsibility of each client.
+
+If the same Tomcat application runs on three external machines, the operator can instead represent all three replicas explicitly:
+
+```text
+tomcat.internal.example.com
+        ↓
+10.140.0.11:8080
+10.140.0.12:8080
+10.140.0.13:8080
+        ↓
+EndpointSlice
+        ↓
+Kubernetes-aware proxy or consumer
+        ↓
+traffic balanced across the replicas
+```
+
+The operator does not proxy or balance traffic itself. It supplies the native endpoint set so that a compatible ingress controller, Gateway API implementation, proxy, or other Kubernetes consumer can perform that balancing.
+
 ---
 
 ## Why would I want concrete EndpointSlices?
@@ -165,6 +187,8 @@ The Service has no selector because the workloads are not Kubernetes Pods.
 The EndpointSlice contains the external addresses.
 
 Kubernetes consumers can then reference a normal Service.
+
+This is the key difference for replicated external backends: consumers see three endpoints behind one Service, rather than only a DNS alias whose resolution and balancing semantics vary by client.
 
 ---
 
@@ -730,4 +754,3 @@ The project is open source:
 The current release supports DNS and static discovery, IPv4 EndpointSlices, periodic DNS refresh, deterministic reconciliation, and last-known-good behavior during discovery failures.
 
 If you are running hybrid Kubernetes/VM environments, migrating legacy workloads, or maintaining selectorless Services manually, I would be especially interested in feedback about the use case.
-

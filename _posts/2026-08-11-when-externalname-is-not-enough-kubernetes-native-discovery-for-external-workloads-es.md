@@ -66,6 +66,26 @@ Para muchos casos es la solución correcta. Kubernetes publica un alias DNS y de
 
 Pero `ExternalName` no crea endpoints concretos dentro de Kubernetes. No genera un `EndpointSlice` con las direcciones resueltas y, por tanto, no cubre los casos en los que otro componente espera descubrir backends mediante la API de Kubernetes.
 
+Esto resulta especialmente importante cuando el backend externo está replicado. Un `ExternalName` puede apuntar a un hostname que devuelve varias direcciones, pero Kubernetes no convierte esas direcciones en backends visibles individualmente. La resolución DNS y el posible reparto de tráfico quedan en manos de cada cliente.
+
+Si la misma aplicación Tomcat se ejecuta en tres máquinas externas, el operador puede representar explícitamente las tres réplicas:
+
+```text
+tomcat.internal.example.com
+        ↓
+10.140.0.11:8080
+10.140.0.12:8080
+10.140.0.13:8080
+        ↓
+EndpointSlice
+        ↓
+proxy o consumidor compatible con Kubernetes
+        ↓
+tráfico balanceado entre las réplicas
+```
+
+El operador no actúa como proxy ni balancea el tráfico por sí mismo. Proporciona el conjunto nativo de endpoints para que un ingress controller, una implementación de Gateway API, un proxy u otro consumidor compatible pueda hacerlo.
+
 External Service Discovery Operator responde a una pregunta diferente:
 
 ```text
@@ -97,6 +117,8 @@ Endpoints:
 ```
 
 El hostname externo deja de ser solo una referencia opaca. Sus direcciones resueltas pasan a formar parte del estado del cluster.
+
+Esa es la diferencia clave para backends externos replicados: los consumidores ven varios endpoints detrás de un único `Service`, en lugar de limitarse a un alias DNS cuyo comportamiento de resolución y balanceo depende del cliente.
 
 ---
 
