@@ -50,7 +50,7 @@
       {
         id: "helm",
         label: copy.helm,
-        command: "helm upgrade --install external-service-discovery-operator \\n  oci://ghcr.io/pierinho13/charts/external-service-discovery-operator \\n  --namespace external-service-discovery-operator-system \\n  --create-namespace"
+        command: "helm upgrade --install external-service-discovery-operator \\\n  oci://ghcr.io/pierinho13/charts/external-service-discovery-operator \\\n  --namespace external-service-discovery-operator-system \\\n  --create-namespace"
       },
       {
         id: "source",
