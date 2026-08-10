@@ -62,6 +62,12 @@
   };
 
   const projectInfo = {
+    "external-service-discovery-operator": {
+      en: "Projects external DNS names and static IPv4 addresses into native Services and EndpointSlices.",
+      es: "Proyecta nombres DNS e IPv4 estáticas externas como Services y EndpointSlices nativos.",
+      url: "https://github.com/pierinho13/external-service-discovery-operator",
+      install: "helm upgrade --install external-service-discovery-operator oci://ghcr.io/pierinho13/charts/external-service-discovery-operator --namespace external-service-discovery-operator-system --create-namespace"
+    },
     "github-platform-operator": {
       en: "Kubernetes-native control plane for GitHub repositories, teams, rulesets, access and Actions configuration.",
       es: "Control plane nativo de Kubernetes para repositorios, equipos, rulesets, accesos y configuración de GitHub Actions.",

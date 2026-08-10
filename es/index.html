@@ -72,7 +72,7 @@ description: Senior Platform Engineer construyendo plataformas Kubernetes, flujo
       </div>
       <div class="stat">
         <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7M12 11v10"></path></svg></span>
-        <span><strong>4</strong><span>Proyectos open source destacados</span></span>
+        <span><strong>5</strong><span>Proyectos open source destacados</span></span>
       </div>
       <div class="stat">
         <span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 19h12a4 4 0 000-8 6 6 0 00-11.4-2.5A5 5 0 006 19z"></path></svg></span>
@@ -136,6 +136,7 @@ description: Senior Platform Engineer construyendo plataformas Kubernetes, flujo
         <div class="terminal-suggestions" aria-label="Comandos sugeridos">
           <button type="button" data-terminal-command="kubectl get projects">kubectl get projects</button>
           <button type="button" data-terminal-command="kubectl get experience">kubectl get experience</button>
+          <button type="button" data-terminal-command="kubectl describe project external-service-discovery-operator">describe external-service-discovery-operator</button>
           <button type="button" data-terminal-command="kubectl describe project github-platform-operator">describe github-platform-operator</button>
           <button type="button" data-terminal-command="skills">skills</button>
         </div>
@@ -173,7 +174,8 @@ description: Senior Platform Engineer construyendo plataformas Kubernetes, flujo
             <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
             <p class="blog-excerpt">{{ post.excerpt | strip_html | truncate: 145 }}</p>
             <div class="tag-row">
-              {% if normalized_title contains 'cmdpeek' %}<span class="tag">Go</span><span class="tag">CLI</span><span class="tag">Productividad</span>
+              {% if normalized_title contains 'externalname' %}<span class="tag">Kubernetes</span><span class="tag">Networking</span><span class="tag">Operator</span>
+              {% elsif normalized_title contains 'cmdpeek' %}<span class="tag">Go</span><span class="tag">CLI</span><span class="tag">Productividad</span>
               {% elsif normalized_title contains 'kubectl-peek' %}<span class="tag">Kubernetes</span><span class="tag">CLI</span><span class="tag">Seguridad</span>
               {% elsif normalized_title contains 'cilium' %}<span class="tag">Cilium</span><span class="tag">Networking</span><span class="tag">Kubernetes</span>
               {% elsif normalized_title contains 'terraform' %}<span class="tag">Terraform</span><span class="tag">IaC</span>
@@ -200,6 +202,14 @@ description: Senior Platform Engineer construyendo plataformas Kubernetes, flujo
     </div>
 
     <div class="projects-grid">
+      <article class="project-card" data-project="external-service-discovery-operator">
+        <div class="project-header"><div class="project-icon" aria-hidden="true">K8s</div><div><h3>external-service-discovery-operator</h3><p class="project-subtitle">Descubrimiento Kubernetes-native de workloads externos</p></div></div>
+        <div class="project-live-meta" data-project-metrics aria-label="Estadísticas de GitHub actualizadas"><span class="project-meta-item"><span aria-hidden="true">★</span><strong data-project-field="stars">—</strong><span>estrellas</span></span><span class="project-meta-item"><span aria-hidden="true">↓</span><strong data-project-field="downloads">—</strong><span>descargas</span></span><span class="project-meta-item"><span aria-hidden="true">◆</span><strong data-project-field="release">—</strong><span>versión</span></span></div>
+        <p class="project-updated" data-project-field="updated">Cargando datos de GitHub…</p>
+        <ul class="project-list"><li>Descubrimiento DNS e IPv4 estática</li><li>Services sin selector y EndpointSlices</li><li>Refresco periódico y último estado válido</li><li>Reconciliación compatible con GitOps</li><li>Distribución mediante Helm OCI</li></ul>
+        <div class="project-actions"><button class="project-install-button" type="button" data-install-project="external-service-discovery-operator"><span aria-hidden="true">$</span> Instalar</button><a class="project-link" href="https://github.com/pierinho13/external-service-discovery-operator" target="_blank" rel="noopener noreferrer">github.com/pierinho13/external-service-discovery-operator</a></div>
+      </article>
+
       <article class="project-card" data-project="github-platform-operator">
         <div class="project-header">
           <div class="project-icon project-icon--purple" aria-hidden="true">GH</div>
