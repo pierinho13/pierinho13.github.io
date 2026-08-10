@@ -46,6 +46,18 @@
   }[lang];
 
   var installers = {
+    "external-service-discovery-operator": [
+      {
+        id: "helm",
+        label: copy.helm,
+        command: "helm upgrade --install external-service-discovery-operator \\n  oci://ghcr.io/pierinho13/charts/external-service-discovery-operator \\n  --namespace external-service-discovery-operator-system \\n  --create-namespace"
+      },
+      {
+        id: "source",
+        label: copy.source,
+        command: "git clone https://github.com/pierinho13/external-service-discovery-operator.git\ncd external-service-discovery-operator\nmake install\nmake deploy"
+      }
+    ],
     "github-platform-operator": [
       {
         id: "helm",

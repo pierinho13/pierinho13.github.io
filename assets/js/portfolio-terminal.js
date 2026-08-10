@@ -18,7 +18,7 @@
         "  projects | kubectl get projects | kubectl get pods",
         "  experience | cv | kubectl get experience",
         "  skills | kubectl get skills",
-        "  kubectl describe project <github-platform-operator|kubectl-peek|cmdpeek|traefik-plugins>",
+        "  kubectl describe project <external-service-discovery-operator|github-platform-operator|kubectl-peek|cmdpeek|traefik-plugins>",
         "  contact",
         "  clear"
       ].join("\n"),
@@ -30,6 +30,7 @@
       ].join("\n"),
       projects: [
         "NAME                       KIND                       LANGUAGE   STATUS",
+        "external-service-discovery-operator  External workload discovery  Go         active",
         "github-platform-operator   GitHub platform operator   Go         active",
         "kubectl-peek               Kubernetes productivity    Go         active",
         "cmdpeek                    Developer productivity     Go         active",
@@ -60,6 +61,17 @@
       contactLink: "Open the contact page",
       projectUnknown: "Unknown project. Use kubectl get projects to list the available names.",
       projectsDetail: {
+        "external-service-discovery-operator": {
+          text: [
+            "Name:        external-service-discovery-operator",
+            "Purpose:     Kubernetes-native discovery for external workloads",
+            "Highlights:  DNS/static IPv4, selectorless Services and EndpointSlices",
+            "Language:    Go",
+            "Status:      Active"
+          ].join("\n"),
+          label: "Open external-service-discovery-operator on GitHub",
+          href: "https://github.com/pierinho13/external-service-discovery-operator"
+        },
         "github-platform-operator": {
           text: [
             "Name:        github-platform-operator",
@@ -117,7 +129,7 @@
         "  projects | kubectl get projects | kubectl get pods",
         "  experience | cv | kubectl get experience",
         "  skills | kubectl get skills",
-        "  kubectl describe project <github-platform-operator|kubectl-peek|cmdpeek|traefik-plugins>",
+        "  kubectl describe project <external-service-discovery-operator|github-platform-operator|kubectl-peek|cmdpeek|traefik-plugins>",
         "  contact",
         "  clear"
       ].join("\n"),
@@ -129,6 +141,7 @@
       ].join("\n"),
       projects: [
         "NAME                       KIND                            LANGUAGE   STATUS",
+        "external-service-discovery-operator  Descubrimiento de workloads    Go         active",
         "github-platform-operator   Operador de plataforma GitHub   Go         active",
         "kubectl-peek               Productividad Kubernetes        Go         active",
         "cmdpeek                    Productividad developer         Go         active",
@@ -159,6 +172,17 @@
       contactLink: "Abrir la pagina de contacto",
       projectUnknown: "Proyecto desconocido. Usa kubectl get projects para listar los nombres disponibles.",
       projectsDetail: {
+        "external-service-discovery-operator": {
+          text: [
+            "Name:        external-service-discovery-operator",
+            "Objetivo:    Descubrimiento Kubernetes-native de workloads externos",
+            "Funciones:   DNS/IPv4 estatica, Services sin selector y EndpointSlices",
+            "Lenguaje:    Go",
+            "Estado:      Activo"
+          ].join("\n"),
+          label: "Abrir external-service-discovery-operator en GitHub",
+          href: "https://github.com/pierinho13/external-service-discovery-operator"
+        },
         "github-platform-operator": {
           text: [
             "Name:        github-platform-operator",

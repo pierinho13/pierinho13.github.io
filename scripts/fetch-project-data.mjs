@@ -226,6 +226,7 @@ export async function main() {
   const projects = { ...(previous.projects || {}) };
 
   const definitions = [
+    ["external-service-discovery-operator", "external-service-discovery-operator"],
     ["github-platform-operator", "github-platform-operator"],
     ["kubectl-peek", "kubectl-peek"],
     ["cmdpeek", "cmdpeek"]
