@@ -62,63 +62,50 @@ spec:
   externalName: payments.internal.example.com
 ```
 
-Para muchos casos es la solución correcta. Kubernetes publica un alias DNS y deja que cada consumidor resuelva el hostname.
+Para muchos casos es la solución correcta. Kubernetes publica un alias DNS y la resolución permanece en el camino del consumidor.
 
-Pero `ExternalName` no crea endpoints concretos dentro de Kubernetes. No genera un `EndpointSlice` con las direcciones resueltas y, por tanto, no cubre los casos en los que otro componente espera descubrir backends mediante la API de Kubernetes.
+Con `ExternalName`, las direcciones resueltas no se materializan como backends de un `EndpointSlice`.
 
-Esto resulta especialmente importante cuando el backend externo está replicado. Un `ExternalName` puede apuntar a un hostname que devuelve varias direcciones, pero Kubernetes no convierte esas direcciones en backends visibles individualmente. La resolución DNS y el posible reparto de tráfico quedan en manos de cada cliente.
+La diferencia es arquitectónica. Un `ExternalName` puede resolver varios registros A, pero Kubernetes no expone esos registros como backends individuales de `EndpointSlice`; la resolución y el comportamiento de las conexiones quedan fuera del modelo de endpoints del Service.
 
-Si la misma aplicación Tomcat se ejecuta en tres máquinas externas, el operador puede representar explícitamente las tres réplicas:
+| Necesidad | ExternalName | DiscoveredService |
+| --- | --- | --- |
+| Alias DNS de Kubernetes hacia un hostname externo | Sí | No es su objetivo principal |
+| IP externas concretas representadas en EndpointSlice | No | Sí |
+| Varios backends visibles como endpoints de Kubernetes | No | Sí |
+| Destinos mediante IP externas estáticas | No | Sí |
+| Sincronización periódica DNS → EndpointSlice | No | Sí |
+| Requiere un controlador adicional | No | Sí |
 
-```text
-tomcat.internal.example.com
-        ↓
-10.140.0.11:8080
-10.140.0.12:8080
-10.140.0.13:8080
-        ↓
-EndpointSlice
-        ↓
-proxy o consumidor compatible con Kubernetes
-        ↓
-tráfico balanceado entre las réplicas
-```
-
-El operador no actúa como proxy ni balancea el tráfico por sí mismo. Proporciona el conjunto nativo de endpoints para que un ingress controller, una implementación de Gateway API, un proxy u otro consumidor compatible pueda hacerlo.
-
-External Service Discovery Operator responde a una pregunta diferente:
-
-```text
-¿Y si quiero que las direcciones externas reales
-existan como endpoints de Kubernetes?
-```
+`ExternalName` suele ser la opción más sencilla y adecuada. `DiscoveredService` resulta útil cuando las máquinas externas deben participar en el modelo de endpoints de un Service de Kubernetes.
 
 ---
 
 ## ¿Por qué querría EndpointSlices concretos?
 
-Porque muchos componentes del ecosistema trabajan con el modelo nativo `Service` + `EndpointSlice`:
-
-* controladores de ingress
-* implementaciones de Gateway API
-* proxies y balanceadores
-* controladores internos de plataforma
-* herramientas de observabilidad
-* aplicaciones que consultan la API de Kubernetes
-
-Con un `EndpointSlice`, el estado observado queda explícito:
+Supongamos que la misma aplicación Tomcat se ejecuta en tres VMs externas y un hostname estable resuelve las tres direcciones:
 
 ```text
-Service: legacy-payments
-Endpoints:
-  10.140.0.11:8080
-  10.140.0.12:8080
-  10.140.0.13:8080
+tomcat.internal.example.com
+        ├── 10.140.0.11
+        ├── 10.140.0.12
+        └── 10.140.0.13
 ```
 
-El hostname externo deja de ser solo una referencia opaca. Sus direcciones resueltas pasan a formar parte del estado del cluster.
+El operador materializa esas direcciones como backends individuales detrás de un `Service`. Un consumidor compatible con Kubernetes puede utilizar ese conjunto de endpoints al distribuir conexiones entre las réplicas.
 
-Esa es la diferencia clave para backends externos replicados: los consumidores ven varios endpoints detrás de un único `Service`, en lugar de limitarse a un alias DNS cuyo comportamiento de resolución y balanceo depende del cliente.
+El operador no actúa como proxy ni balancea el tráfico. Solo descubre, normaliza y publica los endpoints.
+
+<figure>
+  <img
+    src="/assets/img/external-service-discovery-operator.png"
+    alt="Arquitectura de External Service Discovery Operator: workloads externos descubiertos mediante DNS o IPv4 estática y proyectados como Services y EndpointSlices"
+    loading="lazy"
+  />
+  <figcaption>
+    External Service Discovery Operator convierte nombres DNS o direcciones estáticas externas en recursos Service y EndpointSlice nativos de Kubernetes.
+  </figcaption>
+</figure>
 
 ---
 
@@ -322,16 +309,7 @@ endpoints nativos de Kubernetes
 
 ## Arquitectura
 
-<figure>
-  <img
-    src="/assets/img/external-service-discovery-operator.png"
-    alt="Arquitectura de External Service Discovery Operator: workloads externos descubiertos mediante DNS o IPv4 estática y proyectados como Services y EndpointSlices"
-    loading="lazy"
-  />
-  <figcaption>
-    External Service Discovery Operator convierte nombres DNS o direcciones estáticas externas en recursos Service y EndpointSlice nativos de Kubernetes.
-  </figcaption>
-</figure>
+El proveedor de descubrimiento está separado de la reconciliación. Tanto DNS como el proveedor estático producen un conjunto normalizado de endpoints; el controlador lo proyecta después en los mismos recursos nativos de Kubernetes.
 
 ---
 

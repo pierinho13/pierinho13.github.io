@@ -84,9 +84,7 @@ If all you need is a Kubernetes DNS name that aliases an external DNS name, ther
 
 But `ExternalName` and External Service Discovery Operator solve slightly different problems.
 
-With `ExternalName`, DNS resolution remains part of the consumer path.
-
-The resolved addresses are not materialized by this operator as Kubernetes EndpointSlice endpoints.
+With `ExternalName`, the resolved addresses are not materialized as Kubernetes `EndpointSlice` backends. DNS resolution remains part of the consumer path.
 
 External Service Discovery Operator instead performs:
 
@@ -106,40 +104,30 @@ selectorless Service
 
 The distinction is subtle but important.
 
-The external machines become concrete Kubernetes endpoints.
+An `ExternalName` may resolve to several A records, but Kubernetes does not expose those records as individual `EndpointSlice` backends; resolution and connection behavior remain outside the Service endpoint model.
 
-This matters especially when the external backend is replicated.
+| Requirement | ExternalName | DiscoveredService |
+| --- | --- | --- |
+| Kubernetes DNS alias to an external hostname | Yes | Not its main purpose |
+| Concrete external IPs represented in EndpointSlice | No | Yes |
+| Multiple backends visible as Kubernetes endpoints | No | Yes |
+| Static external IP targets | No | Yes |
+| Periodic DNS → EndpointSlice synchronization | No | Yes |
+| Additional controller required | No | Yes |
 
-An `ExternalName` can point to a hostname that returns several addresses, but Kubernetes does not turn those addresses into individually visible backends. DNS resolution and any balancing behavior remain the responsibility of each client.
-
-If the same Tomcat application runs on three external machines, the operator can instead represent all three replicas explicitly:
-
-```text
-tomcat.internal.example.com
-        ↓
-10.140.0.11:8080
-10.140.0.12:8080
-10.140.0.13:8080
-        ↓
-EndpointSlice
-        ↓
-Kubernetes-aware proxy or consumer
-        ↓
-traffic balanced across the replicas
-```
-
-The operator does not proxy or balance traffic itself. It supplies the native endpoint set so that a compatible ingress controller, Gateway API implementation, proxy, or other Kubernetes consumer can perform that balancing.
+`ExternalName` is often the simpler and better choice. `DiscoveredService` is useful when concrete external machines need to participate in the Kubernetes Service endpoint model.
 
 ---
 
 ## Why would I want concrete EndpointSlices?
 
-Suppose a legacy application still runs on three virtual machines:
+Suppose the same Tomcat application runs on three external virtual machines and one stable hostname resolves to all three addresses:
 
 ```text
-tomcat-01.internal.example.com → 10.140.0.11
-tomcat-02.internal.example.com → 10.140.0.12
-tomcat-03.internal.example.com → 10.140.0.13
+tomcat.internal.example.com
+        ├── 10.140.0.11
+        ├── 10.140.0.12
+        └── 10.140.0.13
 ```
 
 Inside Kubernetes, I want consumers to see:
@@ -165,9 +153,7 @@ spec:
   discovery:
     dns:
       names:
-        - tomcat-01.internal.example.com
-        - tomcat-02.internal.example.com
-        - tomcat-03.internal.example.com
+        - tomcat.internal.example.com
 
   ports:
     - name: http
@@ -175,20 +161,20 @@ spec:
       protocol: TCP
 ```
 
-The operator resolves the names and creates:
+The operator resolves the name and creates a selectorless `Service` plus an `EndpointSlice` containing the three external addresses. A compatible Kubernetes consumer may then use that endpoint set when distributing connections across the replicas.
 
-```text
-Service/tomcat
-EndpointSlice/tomcat
-```
+The operator does not proxy or load balance traffic. It only discovers, normalizes, and publishes the endpoints.
 
-The Service has no selector because the workloads are not Kubernetes Pods.
-
-The EndpointSlice contains the external addresses.
-
-Kubernetes consumers can then reference a normal Service.
-
-This is the key difference for replicated external backends: consumers see three endpoints behind one Service, rather than only a DNS alias whose resolution and balancing semantics vary by client.
+<figure>
+  <img
+    src="/assets/img/external-service-discovery-operator.png"
+    alt="External Service Discovery Operator architecture showing external workloads discovered through DNS or static IPv4 addresses and projected into Kubernetes Services and EndpointSlices"
+    loading="lazy"
+  />
+  <figcaption>
+    External Service Discovery Operator turns external DNS names or static addresses into Kubernetes-native Service and EndpointSlice resources.
+  </figcaption>
+</figure>
 
 ---
 
@@ -251,7 +237,7 @@ If the VM is recreated and becomes:
 
 someone must update Git.
 
-That means the Git repository is storing an implementation detail that DNS already knows.
+> The Git repository was storing an implementation detail that DNS already knew.
 
 I wanted instead:
 
@@ -686,16 +672,7 @@ Kubernetes consumers
 Traefik / Gateway API / applications / controllers
 ```
 
-<figure>
-  <img
-    src="/assets/img/external-service-discovery-operator.png"
-    alt="External Service Discovery Operator architecture showing external workloads discovered through DNS and projected into Kubernetes Services and EndpointSlices"
-    loading="lazy"
-  />
-  <figcaption>
-    External Service Discovery Operator turns external DNS names or static addresses into Kubernetes-native Service and EndpointSlice resources.
-  </figcaption>
-</figure>
+The discovery provider is deliberately separate from reconciliation. DNS and static discovery both produce a normalized endpoint set; the controller then projects that set into the same native Kubernetes resources.
 
 ---
 
