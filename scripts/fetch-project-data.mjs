@@ -151,12 +151,14 @@ async function repositoryData(repository) {
     updatedAt: repo.pushed_at || repo.updated_at
   };
 
-  if (repository === "github-platform-operator") {
+  const chartPackage = {
+    "github-platform-operator": "charts/github-platform-operator",
+    "external-service-discovery-operator": "charts/external-service-discovery-operator"
+  }[repository];
+
+  if (chartPackage) {
     try {
-      const packageData = await packageDownloads(
-        repository,
-        "charts/github-platform-operator"
-      );
+      const packageData = await packageDownloads(repository, chartPackage);
 
       data.releaseAssetDownloads = releases.downloads;
       data.downloads = packageData.downloads;
