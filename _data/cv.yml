@@ -1,0 +1,194 @@
+# Single source of truth for the career history.
+# Rendered by /en/experience/, /es/experiencia/, /en/cv/ and /es/cv/.
+
+name: Piero Rospigliosi Beltran
+email: piero.rospigliosib@gmail.com
+website: https://www.k8sready.com
+linkedin: https://www.linkedin.com/in/piero-rospigliosi-beltran-cv
+github: https://github.com/pierinho13
+
+headline:
+  en: Senior Platform Engineer · Kubernetes · GitOps · AWS & GCP
+  es: Senior Platform Engineer · Kubernetes · GitOps · AWS y GCP
+
+location:
+  en: Madrid, Spain · Remote
+  es: Madrid, España · Remoto
+
+summary:
+  en: >-
+    Senior Platform Engineer with 10+ years across software engineering, cloud architecture and
+    Kubernetes platforms on AWS and GCP. I design GitOps-first platforms, automate infrastructure with
+    Terraform and build open-source developer tooling and Kubernetes operators in Go.
+  es: >-
+    Senior Platform Engineer con más de 10 años en desarrollo de software, arquitectura cloud y
+    plataformas Kubernetes sobre AWS y GCP. Diseño plataformas GitOps-first, automatizo infraestructura
+    con Terraform y desarrollo herramientas open source y operadores de Kubernetes en Go.
+
+jobs:
+  - company: Doodle
+    current: true
+    title:
+      en: Senior Platform Engineer
+      es: Senior Platform Engineer
+    dates:
+      en: Feb 2026 — Present
+      es: Feb 2026 — Actualidad
+    summary:
+      en: Building and modernising a GitOps-first Kubernetes platform across AWS and self-managed infrastructure.
+      es: Construcción y modernización de una plataforma Kubernetes GitOps-first sobre AWS e infraestructura autogestionada.
+    highlights:
+      en:
+        - Operate Kubernetes as the platform source of truth using Flux, Helm and Kustomize.
+        - Modernise ingress and traffic management with Traefik and Gateway API.
+        - Improve observability using Prometheus, Grafana and Elastic.
+        - Strengthen security with Kyverno, TLS, IAM integrations and network policies.
+        - Build Go-based developer tools and platform integrations.
+      es:
+        - Kubernetes como fuente única de verdad con Flux, Helm y Kustomize.
+        - Modernización de ingress y tráfico con Traefik y Gateway API.
+        - Observabilidad con Prometheus, Grafana y Elastic.
+        - Seguridad con Kyverno, TLS, IAM y network policies.
+        - Herramientas e integraciones de plataforma desarrolladas en Go.
+    tech: [Kubernetes, Flux, Traefik, Go, AWS, Elastic]
+
+  - company: Service Club
+    title:
+      en: Senior Platform Engineer
+      es: Senior Platform Engineer
+    dates:
+      en: Jun 2025 — Feb 2026
+      es: Jun 2025 — Feb 2026
+    summary:
+      en: Technical lead for the design and evolution of a multi-cloud Kubernetes platform built across AWS and GCP.
+      es: Liderazgo técnico del diseño y evolución de una plataforma Kubernetes multi-cloud construida sobre AWS y GCP.
+    highlights:
+      en:
+        - Designed and operated production platforms on Amazon EKS and Google Kubernetes Engine.
+        - Created reusable Terraform modules for networking, IAM, monitoring and GitOps.
+        - Implemented GitOps delivery with Argo CD, Helm, Kustomize and Image Updater.
+        - Improved cost efficiency through Karpenter, right-sizing and workload segregation.
+        - Applied least-privilege IAM, KMS encryption, TLS and centralised secrets management.
+      es:
+        - Diseño y operación de plataformas productivas en EKS y GKE.
+        - Módulos Terraform reutilizables para networking, IAM, monitoring y GitOps.
+        - Entrega GitOps con Argo CD, Helm, Kustomize e Image Updater.
+        - Optimización de costes con Karpenter y right-sizing.
+        - IAM de mínimo privilegio, KMS, TLS y gestión centralizada de secretos.
+    tech: [EKS, GKE, Terraform, Argo CD, Karpenter, Prometheus]
+
+  - company: SCOR Digital Solutions
+    title:
+      en: Senior Cloud Engineer
+      es: Senior Cloud Engineer
+    dates:
+      en: Oct 2023 — Jun 2025
+      es: Oct 2023 — Jun 2025
+    summary:
+      en: Delivered multi-cloud and Kubernetes initiatives in an international English-speaking engineering team.
+      es: Entrega de iniciativas multi-cloud y Kubernetes dentro de un equipo internacional de ingeniería en inglés.
+    highlights:
+      en:
+        - Led cloud and Kubernetes implementations from technical design to production.
+        - Designed networking across AWS, GCP and Azure.
+        - Automated infrastructure with Terraform and reusable IaC patterns.
+        - Worked with Argo CD, Cilium, cert-manager, Kyverno, NGINX and Kong.
+        - Facilitated workshops and translated business requirements into cloud architecture.
+      es:
+        - Liderazgo de implementaciones cloud y Kubernetes desde diseño hasta producción.
+        - Networking en AWS, GCP y Azure.
+        - Automatización con Terraform y patrones IaC reutilizables.
+        - Argo CD, Cilium, cert-manager, Kyverno, NGINX y Kong.
+        - Workshops técnicos y traducción de requisitos de negocio a arquitectura.
+    tech: [AWS, GCP, Azure, Terraform, Cilium, GitOps]
+
+  - company: iGEO ERP Cloud Platform
+    title:
+      en: Lead Cloud Engineer · Cloud Engineer · Full Stack Developer
+      es: Lead Cloud Engineer · Cloud Engineer · Full Stack Developer
+    dates:
+      en: Jun 2017 — Oct 2023
+      es: Jun 2017 — Oct 2023
+    summary:
+      en: Progressed from software development to leading the organisation's GCP, Kubernetes and DevOps platform evolution.
+      es: Evolución desde desarrollo de software hasta liderar la plataforma GCP, Kubernetes y DevOps de la organización.
+    highlights:
+      en:
+        - Designed scalable GCP infrastructure with Terraform, Packer and Ansible.
+        - Built and operated production workloads on GKE.
+        - Defined platform standards and mentored engineers on cloud and DevOps practices.
+        - Built CI/CD pipelines with Google Cloud Build and Jenkins.
+        - Developed cloud-native Java applications using Spring Boot, Angular and RabbitMQ.
+      es:
+        - Infraestructura GCP escalable con Terraform, Packer y Ansible.
+        - Workloads productivos sobre GKE.
+        - Estándares de plataforma y mentoría técnica.
+        - CI/CD con Google Cloud Build y Jenkins.
+        - Aplicaciones Java cloud-native con Spring Boot, Angular y RabbitMQ.
+    tech: [GCP, GKE, Terraform, Java, Spring Boot, Angular]
+
+  - company: Mercury TFS
+    compact: true
+    title:
+      en: Development Engineer / Java Developer
+      es: Development Engineer / Java Developer
+    dates:
+      en: Mar 2016 — May 2017
+      es: Mar 2016 — May 2017
+    summary:
+      en: Contributed to a secure eBusiness platform for Foreign Trade using Java, Spring, Hibernate, Oracle and ExtJS.
+      es: Desarrollo de una plataforma eBusiness segura para comercio exterior con Java, Spring, Hibernate, Oracle y ExtJS.
+
+open_source:
+  - name: external-service-discovery-operator
+    url: https://github.com/pierinho13/external-service-discovery-operator
+    en: Kubernetes operator that turns external DNS names and static IPs into native Services and EndpointSlices.
+    es: Operador de Kubernetes que convierte nombres DNS e IPs externas en Services y EndpointSlices nativos.
+  - name: github-platform-operator
+    url: https://github.com/pierinho13/github-platform-operator
+    en: Kubernetes operator to manage GitHub repositories, teams, rulesets and Actions configuration through GitOps.
+    es: Operador de Kubernetes para gestionar repositorios, equipos, rulesets y configuración de Actions de GitHub mediante GitOps.
+  - name: kubectl-peek
+    url: https://github.com/pierinho13/kubectl-peek
+    en: Interactive kubectl plugin to explore Secret relationships, events and isolated Kubernetes shells.
+    es: Plugin interactivo de kubectl para explorar relaciones de Secrets, eventos y shells aisladas de Kubernetes.
+  - name: cmdpeek
+    url: https://github.com/pierinho13/cmdpeek
+    en: Searchable command palette for reusable terminal workflows, written in Go.
+    es: Paleta de comandos buscable para workflows de terminal reutilizables, escrita en Go.
+  - name: Traefik middleware plugins
+    url: https://plugins.traefik.io/plugins/6a3e32199dbe8a37899c23c2/bulk-redirects
+    en: Principal contributor to three plugins in the official Traefik catalog (Bulk Redirects, Dynamic Redirects, Response Cookies).
+    es: Contribuidor principal de tres plugins del catálogo oficial de Traefik (Bulk Redirects, Dynamic Redirects, Response Cookies).
+
+skills:
+  - name: { en: Cloud & platforms, es: Cloud y plataformas }
+    items: AWS, GCP, Azure, EKS, GKE, Kubernetes, Linux
+  - name: { en: Infrastructure & delivery, es: Infraestructura y entrega }
+    items: Terraform, Helm, Kustomize, Flux, Argo CD, GitHub Actions
+  - name: { en: Observability & security, es: Observabilidad y seguridad }
+    items: Prometheus, Grafana, Elastic, OpenTelemetry, Kyverno, IAM, TLS
+  - name: { en: Software engineering, es: Ingeniería de software }
+    items: Go, Java, Bash, Spring Boot, APIs, developer tooling
+
+education:
+  - title:
+      en: Master's in Software Engineering for the Web
+      es: Máster en Ingeniería del Software para la Web
+    place: { en: University of Alcalá · 2019–2020, es: Universidad de Alcalá · 2019–2020 }
+  - title:
+      en: Bachelor's in Information Systems Engineering
+      es: Grado en Ingeniería de Sistemas de Información
+    place: { en: University of Alcalá · 2013–2017, es: Universidad de Alcalá · 2013–2017 }
+
+certifications:
+  - Google Cloud Professional Cloud Architect
+  - AWS Certified Solutions Architect – Associate
+  - Microsoft Azure Administrator Associate (AZ-104)
+  - Google Cloud Professional Cloud Security Engineer
+  - Google Cloud Professional Cloud DevOps Engineer
+  - HashiCorp Certified Terraform Associate
+
+languages:
+  en: Spanish (native) · English (professional working proficiency)
+  es: Español (nativo) · Inglés (profesional)
