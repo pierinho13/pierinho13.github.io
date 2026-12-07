@@ -1,0 +1,266 @@
+{%- assign lang = page.lang | default: 'en' -%}
+{%- assign cv = site.data.cv -%}
+{%- assign r = site.data.resume -%}
+{%- assign total = r.pages | size -%}
+{%- if lang == 'es' -%}
+  {%- capture t_summary -%}Perfil{%- endcapture -%}
+  {%- capture t_projects -%}Proyectos open source destacados{%- endcapture -%}
+  {%- capture t_experience -%}Experiencia profesional{%- endcapture -%}
+  {%- capture t_continued -%}(continuación){%- endcapture -%}
+  {%- capture t_contact -%}Contacto{%- endcapture -%}
+  {%- capture t_skills -%}Competencias técnicas{%- endcapture -%}
+  {%- capture t_certs -%}Certificaciones{%- endcapture -%}
+  {%- capture t_education -%}Formación{%- endcapture -%}
+  {%- capture t_honors -%}Reconocimientos académicos{%- endcapture -%}
+  {%- assign pdf = '/assets/pdf/cv-es.pdf' -%}{%- assign pdf_name = 'Piero-Rospigliosi-CV-es.pdf' -%}
+{%- else -%}
+  {%- capture t_summary -%}Summary{%- endcapture -%}
+  {%- capture t_projects -%}Featured open source projects{%- endcapture -%}
+  {%- capture t_experience -%}Professional experience{%- endcapture -%}
+  {%- capture t_continued -%}(continued){%- endcapture -%}
+  {%- capture t_contact -%}Contact{%- endcapture -%}
+  {%- capture t_skills -%}Technical skills{%- endcapture -%}
+  {%- capture t_certs -%}Certifications{%- endcapture -%}
+  {%- capture t_education -%}Education{%- endcapture -%}
+  {%- capture t_honors -%}Academic honors{%- endcapture -%}
+  {%- assign pdf = '/assets/pdf/cv.pdf' -%}{%- assign pdf_name = 'Piero-Rospigliosi-CV.pdf' -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ cv.name }} — CV</title>
+  <meta name="description" content="{{ r.title[lang] }} · {{ r.tags | join: ' · ' }}">
+  <meta name="author" content="{{ cv.name }}">
+  <style>
+    /* Static (non-variable) font instances: variable fonts are embedded by Chrome as Type 3 fonts, which ATS parsers read badly. */
+    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 600; src: url("{{ '/assets/fonts/Montserrat-600.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 700; src: url("{{ '/assets/fonts/Montserrat-700.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Montserrat"; font-style: normal; font-weight: 800; src: url("{{ '/assets/fonts/Montserrat-800.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 400; src: url("{{ '/assets/fonts/NunitoSans-400.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 600; src: url("{{ '/assets/fonts/NunitoSans-600.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 700; src: url("{{ '/assets/fonts/NunitoSans-700.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 400; src: url("{{ '/assets/fonts/NunitoSans-400i.woff' | relative_url }}") format("woff"); }
+    @font-face { font-family: "Nunito Sans"; font-style: italic; font-weight: 600; src: url("{{ '/assets/fonts/NunitoSans-600i.woff' | relative_url }}") format("woff"); }
+    :root {
+      --navy: #0f2f6b;
+      --navy-deep: #0b2559;
+      --ink: #0f1f4a;
+      --text: #1d2433;
+      --muted: #4a5468;
+      --blue: #1f4fd8;
+      --pill: #e3e9fb;
+      --rule: #23408f;
+      --paper: #f7f8fb;
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: #d9dde6; color: var(--text); font-family: "Nunito Sans", Helvetica, Arial, sans-serif; font-size: 9pt; line-height: 1.38; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+
+    .toolbar { max-width: 210mm; margin: 14px auto; padding: 10px 14px; border-radius: 8px; background: #fff; font-size: 10.5pt; }
+    .toolbar a { color: var(--blue); font-weight: 700; }
+
+    .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto 14px; overflow: hidden; background: var(--paper); box-shadow: 0 6px 24px rgba(15, 31, 74, .18); break-after: page; }
+    .page:last-of-type { break-after: auto; }
+    .page-number { position: absolute; left: 0; right: 0; bottom: 6mm; margin: 0; text-align: center; color: var(--blue); font-size: 9pt; }
+    .page--first .page-number { right: 74mm; bottom: 4.5mm; }
+
+    /* Headings */
+    h1, h2, h3, .name { font-family: "Montserrat", Helvetica, Arial, sans-serif; color: var(--ink); }
+    .name { margin: 0; font-size: 21pt; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+    .role { margin: 1mm 0 0; color: var(--blue); font-family: "Montserrat", Helvetica, Arial, sans-serif; font-size: 12.5pt; font-weight: 700; }
+    .tags { display: flex; flex-wrap: wrap; gap: 2mm; margin: 2.5mm 0 0; padding: 0; list-style: none; }
+    .tags li { margin: 0; padding: 1mm 3mm; border-radius: 1.5mm; background: var(--pill); color: var(--blue); font-size: 8.5pt; font-weight: 600; }
+
+    .section-title { display: flex; align-items: center; gap: 2.5mm; margin: 4mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 1.4px solid var(--rule); font-size: 12pt; font-weight: 800; text-transform: uppercase; }
+    .section-title svg { width: 6mm; height: 6mm; color: var(--navy); flex: 0 0 auto; }
+    .section-title em { font-family: "Nunito Sans", Helvetica, Arial, sans-serif; font-size: 8.5pt; font-weight: 600; text-transform: none; color: var(--blue); }
+
+    p { margin: 0 0 1.6mm; }
+    ul { margin: 1mm 0 0; padding-left: 4.2mm; }
+    li { margin: 0 0 .9mm; }
+
+    /* Page 1 layout */
+    .page--first { display: grid; grid-template-columns: 136mm 74mm; font-size: 8.6pt; line-height: 1.33; }
+    .page--first p { margin-bottom: 1.2mm; }
+    .page--first li { margin-bottom: .5mm; }
+    .main { padding: 8mm 6mm 11mm 9mm; }
+    .aside { position: relative; padding: 6mm 5.5mm 6mm 6mm; background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); color: #eef2fb; }
+    .photo { display: block; width: 44mm; height: 44mm; margin: 0 auto 3mm; border-radius: 50%; object-fit: cover; border: 1mm solid rgba(255, 255, 255, .9); }
+    .aside h2 { display: flex; align-items: center; gap: 2mm; margin: 3mm 0 2mm; padding-bottom: 1.2mm; border-bottom: 1px solid rgba(255, 255, 255, .35); color: #fff; font-size: 10.5pt; font-weight: 700; text-transform: uppercase; }
+    .aside h2 svg { width: 5.5mm; height: 5.5mm; color: #fff; }
+    .contact-list, .skill-list, .cert-list { margin: 0; padding: 0; list-style: none; }
+    .contact-list li { display: grid; grid-template-columns: 5.5mm 1fr; align-items: center; gap: 2.2mm; margin: 0 0 1.5mm; font-size: 8.3pt; line-height: 1.25; }
+    .contact-list svg { width: 4.8mm; height: 4.8mm; color: #fff; }
+    .skill-list li { display: grid; grid-template-columns: 5.5mm 1fr; gap: 2.2mm; margin: 0 0 1.6mm; line-height: 1.25; }
+    .skill-list svg { width: 4.8mm; height: 4.8mm; margin-top: .4mm; color: #fff; }
+    .skill-list strong { display: block; color: #fff; font-size: 8.3pt; }
+    .skill-list span { font-size: 8pt; }
+    .cert-list { padding-left: 3.5mm; list-style: disc; }
+    .cert-list li { margin: 0 0 .4mm; font-size: 7.6pt; line-height: 1.25; }
+    .edu { margin: 0 0 2mm; line-height: 1.25; }
+    .edu strong { display: block; color: #fff; font-family: "Montserrat", Helvetica, Arial, sans-serif; font-size: 8.4pt; }
+    .edu span { display: block; font-size: 8pt; }
+    .edu em { display: block; margin-top: .4mm; font-size: 7.6pt; }
+
+    /* Projects */
+    .project { display: grid; grid-template-columns: 12mm 1fr 31mm; gap: 3mm; align-items: start; padding: 1.5mm 0; border-bottom: 1px solid #d6dcea; }
+    .project:last-of-type { border-bottom: 0; }
+    .project-icon { display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 2.5mm; background: #0d1424; color: #fff; overflow: hidden; }
+    .project-icon svg { width: 7mm; height: 7mm; }
+    .project-icon--terminal { font-family: "Montserrat", monospace; font-size: 12pt; font-weight: 800; letter-spacing: -.04em; }
+    .project-icon--green { color: #22c55e; }
+    .project-icon--purple { color: #8b5cf6; }
+    .project-icon--traefik { background: transparent; }
+    .project-icon--traefik img { width: 12mm; height: 12mm; object-fit: contain; }
+    .project h3 { margin: 0; color: var(--blue); font-size: 10pt; font-weight: 700; }
+    .project .subtitle { margin: .2mm 0 .5mm; font-style: italic; font-weight: 600; font-size: 8pt; color: var(--ink); }
+    .project .desc { margin: 0; font-size: 8pt; line-height: 1.28; color: var(--muted); }
+    .project-link { display: grid; grid-template-columns: 5.5mm 1fr; gap: 2mm; padding-left: 2.5mm; border-left: 1px solid #d6dcea; color: var(--blue); font-size: 7.8pt; font-weight: 600; line-height: 1.22; overflow-wrap: anywhere; }
+    .project-link svg { width: 4.5mm; height: 4.5mm; color: var(--ink); }
+
+    /* Experience timeline */
+    .timeline { position: relative; margin-left: 2mm; padding-left: 7mm; border-left: 1.6px solid var(--navy); }
+    .job { position: relative; margin: 0 0 4mm; }
+    .job::before { content: ""; position: absolute; left: -9.1mm; top: .6mm; width: 3mm; height: 3mm; border: 1.6px solid var(--navy); border-radius: 50%; background: var(--paper); }
+    .job h3 { margin: 0; font-size: 11.5pt; font-weight: 800; }
+    .job-meta { margin: .4mm 0 1.4mm; color: var(--blue); font-family: "Montserrat", Helvetica, Arial, sans-serif; font-size: 9.2pt; font-weight: 700; }
+    .page--first .job-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .page--first .job-dates { font-family: "Montserrat", Helvetica, Arial, sans-serif; font-weight: 600; font-size: 9pt; }
+
+    /* Continuation pages */
+    .page--rest { padding: 9mm 12mm 14mm 12mm; }
+    .page-header { padding-bottom: 2.5mm; border-bottom: 1.4px solid var(--rule); }
+    .page-header .name { font-size: 17pt; }
+    .page-header .role { margin-top: .6mm; font-size: 10.5pt; }
+    .page--rest .job li { margin-bottom: .7mm; }
+    .page--dense { font-size: 8.5pt; line-height: 1.32; }
+    .page--dense .job { margin-bottom: 3mm; }
+
+    .honors { margin: 0; padding: 0; list-style: none; }
+    .honors li { display: grid; grid-template-columns: 7mm 1fr; gap: 2.5mm; padding: 1.8mm 0; border-bottom: 1px solid #d6dcea; }
+    .honors li:last-child { border-bottom: 0; }
+    .honors svg { width: 6mm; height: 6mm; color: var(--navy); }
+    .honors strong { display: block; color: var(--blue); font-family: "Montserrat", Helvetica, Arial, sans-serif; font-size: 9pt; }
+
+    @media print {
+      body { background: none; }
+      .toolbar { display: none; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <p class="toolbar">
+    <a href="{{ pdf | relative_url }}" download="{{ pdf_name }}">{% if lang == 'es' %}Descargar en PDF{% else %}Download as PDF{% endif %}</a>
+    · <a href="/{{ lang }}/{% if lang == 'es' %}experiencia{% else %}experience{% endif %}">{% if lang == 'es' %}Volver a la web{% else %}Back to the website{% endif %}</a>
+  </p>
+
+  {%- for pg in r.pages -%}
+  {%- assign n = forloop.index -%}
+  {%- if forloop.first %}
+  <section class="page page--first">
+    <div class="main">
+      <h1 class="name">{{ cv.name }}</h1>
+      <p class="role">{{ r.title[lang] }}</p>
+      <ul class="tags">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+
+      <h2 class="section-title">{% include cv-icon.html name='user' %}{{ t_summary }}</h2>
+      {% for para in r.summary[lang] %}<p>{{ para }}</p>{% endfor %}
+
+      <h2 class="section-title">{% include cv-icon.html name='rocket' %}{{ t_projects }}</h2>
+      {% for p in r.projects %}
+      <div class="project">
+        {%- if p.icon == 'traefik' -%}
+          <div class="project-icon project-icon--traefik"><img src="{{ '/assets/img/traefik-logo.jpg' | relative_url }}" alt=""></div>
+        {%- elsif p.icon == 'terminal-green' -%}
+          <div class="project-icon project-icon--green">{% include cv-icon.html name='prompt' %}</div>
+        {%- elsif p.icon == 'terminal-purple' -%}
+          <div class="project-icon project-icon--purple">{% include cv-icon.html name='prompt' %}</div>
+        {%- else -%}
+          <div class="project-icon">{% include cv-icon.html name=p.icon %}</div>
+        {%- endif -%}
+        <div>
+          <h3><a href="{{ p.link }}">{{ p.name }}</a></h3>
+          <p class="subtitle">{{ p.subtitle[lang] }}</p>
+          <p class="desc">{{ p.desc[lang] }}</p>
+        </div>
+        {%- assign link_icon = p.link_icon | default: 'github' -%}
+        <a class="project-link" href="{{ p.link }}">{% include cv-icon.html name=link_icon %}<span>{{ p.link_label }}</span></a>
+      </div>
+      {% endfor %}
+
+      <h2 class="section-title">{% include cv-icon.html name='briefcase' %}{{ t_experience }}</h2>
+      <div class="timeline">
+        {% for job in pg.jobs %}
+        <article class="job">
+          <div class="job-head"><h3>{{ job.company }}</h3><span class="job-dates">{{ job.dates[lang] }}</span></div>
+          <p class="job-meta">{{ job.role[lang] }}</p>
+          {% if job.summary %}<p>{{ job.summary[lang] }}</p>{% endif %}
+          <ul>{% for b in job.bullets[lang] %}<li>{{ b }}</li>{% endfor %}</ul>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="page-number">{{ n }} / {{ total }}</p>
+    </div>
+
+    <aside class="aside">
+      <img class="photo" src="{{ r.photo | relative_url }}" alt="{{ cv.name }}">
+
+      <h2>{{ t_contact }}</h2>
+      <ul class="contact-list">
+        <li>{% include cv-icon.html name='mail' %}<a href="mailto:{{ cv.email }}">{{ cv.email }}</a></li>
+        <li>{% include cv-icon.html name='phone' %}<span>{{ r.phone }}</span></li>
+        <li>{% include cv-icon.html name='linkedin' %}<a href="{{ cv.linkedin }}">linkedin.com/in/piero-rospigliosi-beltran-cv</a></li>
+        <li>{% include cv-icon.html name='globe' %}<a href="{{ cv.website }}">k8sready.com</a></li>
+        <li>{% include cv-icon.html name='globe' %}<span>{{ r.location[lang] }}</span></li>
+        <li>{% include cv-icon.html name='translate' %}<span>{{ r.languages[lang] | join: '<br>' }}</span></li>
+      </ul>
+
+      <h2>{{ t_skills }}</h2>
+      <ul class="skill-list">
+        {% for s in r.skills %}<li>{% include cv-icon.html name=s.icon %}<div><strong>{{ s.name[lang] }}</strong><span>{{ s.items | join: ' • ' }}</span></div></li>{% endfor %}
+      </ul>
+
+      <h2>{% include cv-icon.html name='ribbon' %}{{ t_certs }}</h2>
+      <ul class="cert-list">{% for c in r.certifications %}<li>{{ c }}</li>{% endfor %}</ul>
+
+      <h2>{% include cv-icon.html name='cap' %}{{ t_education }}</h2>
+      {% for e in r.education %}
+      <div class="edu"><strong>{{ e.school[lang] }}</strong><span>{{ e.degree[lang] }}</span><em>{{ e.note[lang] }}</em></div>
+      {% endfor %}
+    </aside>
+  </section>
+  {%- else %}
+  <section class="page page--rest{% if pg.honors %} page--dense{% endif %}">
+    <header class="page-header">
+      <p class="name">{{ cv.name }}</p>
+      <p class="role">{{ r.title[lang] }}</p>
+    </header>
+    <h2 class="section-title">{% include cv-icon.html name='briefcase' %}{{ t_experience }} <em>{{ t_continued }}</em></h2>
+    <div class="timeline">
+      {% for job in pg.jobs %}
+      <article class="job">
+        <h3>{{ job.company }}</h3>
+        <p class="job-meta">{{ job.role[lang] }} · {{ job.dates[lang] }}</p>
+        {% if job.summary %}<p>{{ job.summary[lang] }}</p>{% endif %}
+        <ul>{% for b in job.bullets[lang] %}<li>{{ b }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+    {% if pg.honors %}
+    <h2 class="section-title">{% include cv-icon.html name='cap' %}{{ t_honors }}</h2>
+    <ul class="honors">
+      {% for h in r.honors %}<li>{% include cv-icon.html name='award' %}<div><strong>{{ h.title[lang] }}</strong>{{ h.desc[lang] }}</div></li>{% endfor %}
+    </ul>
+    {% endif %}
+    <p class="page-number">{{ n }} / {{ total }}</p>
+  </section>
+  {%- endif -%}
+  {%- endfor %}
+</body>
+</html>

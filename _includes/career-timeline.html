@@ -1,0 +1,23 @@
+{% assign lang = include.lang | default: 'en' %}
+<div class="career-timeline">
+  {% for job in site.data.cv.jobs %}
+    <article class="career-item{% if job.current %} career-item--current{% endif %}{% if job.compact %} career-item--compact{% endif %}">
+      <span class="career-marker"></span>
+      <div class="career-card">
+        <header class="career-header">
+          <div><span class="career-company">{{ job.company }}</span><h3>{{ job.title[lang] }}</h3></div>
+          <time>{{ job.dates[lang] }}</time>
+        </header>
+        <p>{{ job.summary[lang] }}</p>
+        {% if job.highlights %}
+          <ul>
+            {% for item in job.highlights[lang] %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% if job.tech %}
+          <div class="technology-row">{% for t in job.tech %}<span>{{ t }}</span>{% endfor %}</div>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

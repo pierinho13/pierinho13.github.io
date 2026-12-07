@@ -1,0 +1,275 @@
+# Content of the printable CV (/en/cv/, /es/cv/ and assets/pdf/cv*.pdf).
+# Name, email, LinkedIn and GitHub come from _data/cv.yml.
+# The CV is laid out in three fixed A4 pages: `pages` lists which jobs go on each page.
+
+phone: "+34 608 683 606"
+photo: /assets/img/foto-cv-print.jpg
+
+title:
+  en: Senior Platform Engineer
+  es: Senior Platform Engineer
+
+tags: [Kubernetes, AWS, Go, GitOps, Platform Engineering]
+
+location:
+  en: Madrid, Spain
+  es: Madrid, España
+
+languages:
+  en: [Spanish (Native), English (Professional)]
+  es: [Español (nativo), Inglés (profesional)]
+
+summary:
+  en:
+    - Senior Platform Engineer with 10+ years of experience designing, building, and operating production-grade cloud and Kubernetes platforms across AWS, GCP, Azure, and on-premises environments.
+    - Experienced in platform architecture, GitOps, Terraform, networking, security, observability, and automation, with hands-on expertise in EKS, GKE, and self-managed Kubernetes clusters.
+    - Creator of open-source tools for Kubernetes, developer productivity, and platform automation.
+  es:
+    - Senior Platform Engineer con más de 10 años de experiencia diseñando, construyendo y operando plataformas cloud y Kubernetes de nivel productivo en AWS, GCP, Azure y entornos on-premises.
+    - Experiencia en arquitectura de plataformas, GitOps, Terraform, networking, seguridad, observabilidad y automatización, con experiencia práctica en EKS, GKE y clústeres Kubernetes autogestionados.
+    - Creador de herramientas open source para Kubernetes, productividad de desarrolladores y automatización de plataformas.
+
+projects:
+  - name: GitHub Platform Operator
+    icon: github
+    link: https://github.com/pierinho13/github-platform-operator
+    link_label: github.com/<br>pierinho13/<br>github-platform-operator
+    subtitle: { en: Kubernetes-native GitHub Management, es: Gestión de GitHub nativa de Kubernetes }
+    desc:
+      en: Declarative Kubernetes operator for managing GitHub repositories, teams, rulesets, access, environments, secrets, and variables through GitOps.
+      es: Operador declarativo de Kubernetes para gestionar repositorios, equipos, rulesets, accesos, entornos, secretos y variables de GitHub mediante GitOps.
+  - name: External Service Discovery Operator
+    icon: globe
+    link: https://github.com/pierinho13/external-service-discovery-operator
+    link_label: github.com/<br>pierinho13/<br>external-service-<br>discovery-operator
+    subtitle: { en: Kubernetes-native External Service Discovery, es: Descubrimiento de servicios externos nativo de Kubernetes }
+    desc:
+      en: Declarative Kubernetes operator that discovers external backends and materializes Services and EndpointSlices for VM, DNS, and hybrid platform workflows.
+      es: Operador declarativo de Kubernetes que descubre backends externos y materializa Services y EndpointSlices para flujos con VMs, DNS y plataformas híbridas.
+  - name: kubectl-peek
+    icon: terminal-green
+    link: https://github.com/pierinho13/kubectl-peek
+    link_label: github.com/<br>pierinho13/<br>kubectl-peek
+    subtitle: { en: Interactive Kubernetes Productivity CLI, es: CLI interactiva de productividad para Kubernetes }
+    desc:
+      en: Discover secret relationships, investigate events, and debug workloads with isolated Kubernetes shells.
+      es: Descubre relaciones entre Secrets, investiga eventos y depura workloads con shells aisladas de Kubernetes.
+  - name: cmdpeek
+    icon: terminal-purple
+    link: https://github.com/pierinho13/cmdpeek
+    link_label: github.com/<br>pierinho13/<br>cmdpeek
+    subtitle: { en: Interactive Developer Productivity CLI, es: CLI interactiva de productividad para desarrolladores }
+    desc:
+      en: Search and run commands by title, description, labels, and script contents using a guided YAML-based catalog.
+      es: Busca y ejecuta comandos por título, descripción, labels y contenido del script con un catálogo guiado basado en YAML.
+  - name: Traefik Middleware Plugins
+    icon: traefik
+    link: https://plugins.traefik.io/plugins/6a3e32199dbe8a37899c23c2/bulk-redirects
+    link_label: plugins.traefik.io
+    link_icon: globe
+    subtitle: { en: Official Traefik Plugin Catalog, es: Catálogo oficial de plugins de Traefik }
+    desc:
+      en: Principal contributor to production-grade middleware plugins published in the official Traefik Plugin Catalog.
+      es: Contribuidor principal de plugins de middleware de nivel productivo publicados en el catálogo oficial de Traefik.
+
+skills:
+  - icon: cloud
+    name: { en: Cloud & Platform, es: Cloud y plataforma }
+    items: [AWS, GCP, Platform Engineering, GitOps]
+  - icon: code
+    name: { en: Infrastructure as Code, es: Infraestructura como código }
+    items: [Terraform, Helm, Kustomize, Crossplane, CloudNativePG]
+  - icon: helm
+    name: { en: Containers & Orchestration, es: Contenedores y orquestación }
+    items: [Kubernetes, Docker, Argo CD, Flux]
+  - icon: shield
+    name: { en: Networking & Security, es: Networking y seguridad }
+    items: [Traefik, Gateway API, Nginx, Cilium, Kyverno, Cert Manager, IAM]
+  - icon: chart
+    name: { en: Observability, es: Observabilidad }
+    items: [Prometheus, Grafana, Elastic Stack, Datadog, Loki, OpenTelemetry]
+  - icon: terminal
+    name: { en: Languages & Tools, es: Lenguajes y herramientas }
+    items: [Go, Java, Python, Bash, YAML]
+
+certifications:
+  - AWS Certified Solutions Architect – Associate
+  - Google Cloud Professional Cloud Architect
+  - Google Cloud Professional Cloud DevOps Engineer
+  - Google Cloud Professional Cloud Security Engineer
+  - "Microsoft Certified: Azure Administrator Associate (AZ-104)"
+  - HashiCorp Certified – Terraform Associate (003)
+  - "Cambridge English: B2 First (FCE)"
+
+education:
+  - school: { en: "University of Alcalá (Madrid, Spain)", es: "Universidad de Alcalá (Madrid, España)" }
+    degree: { en: Master's Degree in Software Engineering for the Web (2019 – 2020), es: Máster en Ingeniería del Software para la Web (2019 – 2020) }
+    note: { en: "Master's Thesis: “Study of Angular 2 and above” with an excellent grade.", es: "Trabajo Fin de Máster: “Estudio de Angular 2 y superiores” con calificación de sobresaliente." }
+  - school: { en: "University of Alcalá (Madrid, Spain)", es: "Universidad de Alcalá (Madrid, España)" }
+    degree: { en: "Bachelor's Degree in Information Systems Engineering, Informatics Engineering (2013 – 2017)", es: "Grado en Ingeniería de Sistemas de Información, Ingeniería Informática (2013 – 2017)" }
+    note: { en: Honors in final project for graduation., es: Matrícula de honor en el Trabajo Fin de Grado. }
+
+honors:
+  - title: { en: Bachelor's thesis awarded with Honors, es: Trabajo Fin de Grado con Matrícula de Honor }
+    desc: { en: "Java Web Application using Spring MVC, Spring Boot, Spring Security, and Angular.", es: "Aplicación web Java con Spring MVC, Spring Boot, Spring Security y Angular." }
+  - title: { en: Master's thesis awarded Excellent, es: Trabajo Fin de Máster con Sobresaliente }
+    desc: { en: Study of Angular 2 and above., es: Estudio de Angular 2 y superiores. }
+
+pages:
+  # Page 1 (with sidebar)
+  - jobs:
+      - company: DOODLE
+        role: { en: Senior Platform Engineer, es: Senior Platform Engineer }
+        dates: { en: Feb 2026 – Present, es: Feb 2026 – Actualidad }
+        bullets:
+          en:
+            - Designed, built, and operated a GitOps-first platform based on Kubernetes running on self-managed clusters hosted on virtual machines.
+            - Leveraged FluxCD to manage infrastructure and applications declaratively, treating Kubernetes as the single source of truth.
+            - Worked across AWS and on-premises infrastructure, delivering platform automation, networking, observability, security, and developer tooling.
+            - Improved reliability, scalability, and operational efficiency through reusable platform patterns and automation.
+            - Built operational workflows and developer tooling to simplify Kubernetes management and day-to-day platform operations.
+          es:
+            - Diseño, construcción y operación de una plataforma GitOps-first basada en Kubernetes sobre clústeres autogestionados en máquinas virtuales.
+            - Uso de FluxCD para gestionar infraestructura y aplicaciones de forma declarativa, con Kubernetes como fuente única de verdad.
+            - "Trabajo sobre AWS e infraestructura on-premises: automatización de plataforma, networking, observabilidad, seguridad y herramientas para desarrolladores."
+            - Mejora de la fiabilidad, escalabilidad y eficiencia operativa mediante patrones de plataforma reutilizables y automatización.
+            - Flujos operativos y herramientas para simplificar la gestión de Kubernetes y la operación diaria de la plataforma.
+  # Page 2
+  - jobs:
+      - company: SERVICE CLUB
+        role: { en: Senior Platform Engineer, es: Senior Platform Engineer }
+        dates: { en: Jun 2025 – Feb 2026, es: Jun 2025 – Feb 2026 }
+        summary:
+          en: Served as the technical lead for the design and evolution of a multi-cloud Kubernetes platform across AWS and GCP, building the platform from the ground up following CNCF best practices. Led platform architecture, automation, observability, security, and cost optimization for production-grade environments.
+          es: Líder técnico del diseño y la evolución de una plataforma Kubernetes multi-cloud sobre AWS y GCP, construida desde cero siguiendo las buenas prácticas de la CNCF. Responsable de la arquitectura de plataforma, automatización, observabilidad, seguridad y optimización de costes en entornos productivos.
+        bullets:
+          en:
+            - Designed, built, and operated Kubernetes platforms on Amazon EKS and Google Kubernetes Engine (GKE) for multi-environment workloads.
+            - Built reusable Terraform modules for networking, IAM (including IRSA), monitoring, and GitOps workflows.
+            - Designed AWS infrastructure including EC2, RDS, ALB/NLB, CloudFront, Route 53, S3, and VPC networking.
+            - Optimized infrastructure costs through Karpenter autoscaling, workload right-sizing, and platform automation.
+            - Designed and operated a cloud-native platform stack based on Argo CD, Traefik, cert-manager, External Secrets Operator, Kyverno, Prometheus, and Grafana.
+            - Implemented GitOps-first delivery using Helm, Kustomize, and Argo CD.
+            - Designed and implemented CI/CD pipelines using GitHub Actions and Argo CD Image Updater, enabling automated image promotion and continuous delivery.
+            - Applied least-privilege IAM policies, KMS encryption, end-to-end TLS, and centralized secrets management using AWS Secrets Manager and Sealed Secrets.
+            - Standardized Kubernetes clusters and engineering best practices across AWS and GCP.
+          es:
+            - Diseño, construcción y operación de plataformas Kubernetes en Amazon EKS y Google Kubernetes Engine (GKE) para workloads de varios entornos.
+            - Módulos Terraform reutilizables para networking, IAM (incluido IRSA), monitorización y flujos GitOps.
+            - Diseño de infraestructura AWS con EC2, RDS, ALB/NLB, CloudFront, Route 53, S3 y networking de VPC.
+            - Optimización de costes con autoescalado de Karpenter, right-sizing de workloads y automatización de plataforma.
+            - Diseño y operación de un stack cloud-native con Argo CD, Traefik, cert-manager, External Secrets Operator, Kyverno, Prometheus y Grafana.
+            - Entrega GitOps-first con Helm, Kustomize y Argo CD.
+            - Diseño e implementación de pipelines CI/CD con GitHub Actions y Argo CD Image Updater, con promoción automática de imágenes y entrega continua.
+            - Políticas IAM de mínimo privilegio, cifrado KMS, TLS extremo a extremo y gestión centralizada de secretos con AWS Secrets Manager y Sealed Secrets.
+            - Estandarización de clústeres Kubernetes y buenas prácticas de ingeniería en AWS y GCP.
+      - company: SCOR DIGITAL SOLUTIONS
+        role: { en: Senior Cloud Engineer, es: Senior Cloud Engineer }
+        dates: { en: Oct 2023 – Jun 2025, es: Oct 2023 – Jun 2025 }
+        summary:
+          en: Worked as a Senior Cloud Engineer in an international, English-speaking team, leading the technical design of cloud initiatives and delivering multi-cloud solutions across AWS, GCP, and Azure.
+          es: Senior Cloud Engineer en un equipo internacional de habla inglesa, liderando el diseño técnico de iniciativas cloud y entregando soluciones multi-cloud en AWS, GCP y Azure.
+        bullets:
+          en:
+            - Led the technical implementation of cloud and Kubernetes initiatives from design to production.
+            - Evaluated and selected technologies based on business and technical requirements.
+            - Designed cloud networking across AWS, GCP, and Azure, including VPCs, subnets, routing, firewalls, and DNS.
+            - Automated infrastructure provisioning using Terraform and reusable infrastructure-as-code modules.
+            - Designed and operated Kubernetes platforms using Docker, Argo CD, Cilium, cert-manager, Kyverno, NGINX Ingress Controller, and Kong Gateway.
+            - Improved platform reliability through GitOps and cloud-native engineering practices.
+            - Built CI/CD pipelines using GitLab and GitOps workflows.
+            - Applied cloud security best practices using IAM and native security services across AWS, GCP, and Azure.
+            - Facilitated technical workshops and aligned business requirements with scalable cloud architectures.
+          es:
+            - Liderazgo de la implementación técnica de iniciativas cloud y Kubernetes desde el diseño hasta producción.
+            - Evaluación y selección de tecnologías según requisitos técnicos y de negocio.
+            - Diseño de networking cloud en AWS, GCP y Azure, incluyendo VPCs, subredes, enrutamiento, firewalls y DNS.
+            - Automatización del aprovisionamiento de infraestructura con Terraform y módulos de infraestructura como código reutilizables.
+            - Diseño y operación de plataformas Kubernetes con Docker, Argo CD, Cilium, cert-manager, Kyverno, NGINX Ingress Controller y Kong Gateway.
+            - Mejora de la fiabilidad de la plataforma con GitOps y prácticas de ingeniería cloud-native.
+            - Pipelines CI/CD con GitLab y flujos GitOps.
+            - Aplicación de buenas prácticas de seguridad cloud con IAM y servicios de seguridad nativos en AWS, GCP y Azure.
+            - Talleres técnicos y alineación de requisitos de negocio con arquitecturas cloud escalables.
+  # Page 3
+  - jobs:
+      - company: iGEO ERP Cloud Platform
+        role: { en: Lead Cloud Engineer, es: Lead Cloud Engineer }
+        dates: { en: Jan 2021 – Oct 2023, es: Ene 2021 – Oct 2023 }
+        summary:
+          en: Led the company's cloud platform and DevOps initiatives, driving the adoption of Google Cloud Platform (GCP), Kubernetes, infrastructure as code, and cloud-native engineering practices across the organization.
+          es: Liderazgo de la plataforma cloud y las iniciativas DevOps de la compañía, impulsando la adopción de Google Cloud Platform (GCP), Kubernetes, infraestructura como código y prácticas cloud-native en toda la organización.
+        bullets:
+          en:
+            - Led the technical evolution of the cloud platform and mentored engineers on GCP, Kubernetes, Terraform, and DevOps best practices.
+            - Collaborated with Google partners and technology providers to evaluate solutions and improve the platform.
+            - Defined cloud architecture standards, infrastructure patterns, and operational best practices.
+            - Designed and managed scalable GCP environments using Terraform, Packer, and Ansible.
+            - Built production-ready machine images with automated provisioning, security hardening, and configuration management.
+            - Designed secure network architectures using VPCs, Cloud DNS, firewall rules, and private connectivity.
+            - Designed, deployed, and operated production workloads on Google Kubernetes Engine (GKE).
+            - Containerized applications with Docker and managed Kubernetes resources including Deployments, Services, Ingresses, ConfigMaps, and Secrets.
+            - Developed cloud-native Java applications using Spring Boot and RabbitMQ.
+            - Managed PostgreSQL databases using Google Cloud SQL.
+            - Built and maintained CI/CD pipelines with Google Cloud Build and Jenkins.
+            - Administered Linux-based application platforms running Tomcat, NGINX, and PostgreSQL.
+          es:
+            - Liderazgo de la evolución técnica de la plataforma cloud y mentoría a ingenieros en GCP, Kubernetes, Terraform y buenas prácticas DevOps.
+            - Colaboración con partners de Google y proveedores tecnológicos para evaluar soluciones y mejorar la plataforma.
+            - Definición de estándares de arquitectura cloud, patrones de infraestructura y buenas prácticas operativas.
+            - Diseño y gestión de entornos GCP escalables con Terraform, Packer y Ansible.
+            - Imágenes de máquina listas para producción con aprovisionamiento automatizado, hardening de seguridad y gestión de configuración.
+            - Diseño de arquitecturas de red seguras con VPCs, Cloud DNS, reglas de firewall y conectividad privada.
+            - Diseño, despliegue y operación de workloads productivos en Google Kubernetes Engine (GKE).
+            - Contenedorización de aplicaciones con Docker y gestión de recursos de Kubernetes como Deployments, Services, Ingresses, ConfigMaps y Secrets.
+            - Desarrollo de aplicaciones Java cloud-native con Spring Boot y RabbitMQ.
+            - Gestión de bases de datos PostgreSQL con Google Cloud SQL.
+            - Construcción y mantenimiento de pipelines CI/CD con Google Cloud Build y Jenkins.
+            - Administración de plataformas de aplicaciones sobre Linux con Tomcat, NGINX y PostgreSQL.
+      - company: iGEO ERP Cloud Platform
+        role: { en: Cloud Engineer, es: Cloud Engineer }
+        dates: { en: Feb 2019 – Jan 2021, es: Feb 2019 – Ene 2021 }
+        summary:
+          en: Managed the company's cloud infrastructure on Google Cloud Platform (GCP), focusing on scalability, availability, and security.
+          es: Gestión de la infraestructura cloud de la compañía en Google Cloud Platform (GCP), con foco en escalabilidad, disponibilidad y seguridad.
+        bullets:
+          en:
+            - Administered Kubernetes (GKE) clusters for deploying and orchestrating containerized workloads.
+            - Automated infrastructure provisioning and updates using Terraform.
+            - Maintained and monitored GCP services including VPCs, Cloud SQL, IAM, Load Balancers, and DNS.
+            - Implemented CI/CD pipelines with Jenkins to automate builds, tests, and deployments.
+            - Ensured high availability and security compliance across environments.
+          es:
+            - Administración de clústeres Kubernetes (GKE) para desplegar y orquestar workloads en contenedores.
+            - Automatización del aprovisionamiento y las actualizaciones de infraestructura con Terraform.
+            - Mantenimiento y monitorización de servicios GCP como VPCs, Cloud SQL, IAM, Load Balancers y DNS.
+            - Pipelines CI/CD con Jenkins para automatizar builds, tests y despliegues.
+            - Alta disponibilidad y cumplimiento de seguridad en todos los entornos.
+      - company: iGEO ERP Cloud Platform
+        role: { en: Full Stack Java Developer with Spring and Angular, es: Desarrollador Full Stack Java con Spring y Angular }
+        dates: { en: Jun 2017 – Jan 2021, es: Jun 2017 – Ene 2021 }
+        summary:
+          en: Developed full stack web applications using Spring Boot and Angular, delivering secure, scalable, and responsive SPAs.
+          es: Desarrollo de aplicaciones web full stack con Spring Boot y Angular, entregando SPAs seguras, escalables y responsive.
+        bullets:
+          en:
+            - Designed backend architectures with Spring MVC, Spring Security, Spring AMQP, and advanced session management.
+            - Implemented ORM with Hibernate and Spring Data JPA for efficient data operations.
+            - Applied dependency injection to build modular and testable components.
+            - Built Angular front-ends with reactive state management, observables, routing, and component-driven architecture.
+          es:
+            - Diseño de arquitecturas backend con Spring MVC, Spring Security, Spring AMQP y gestión avanzada de sesiones.
+            - ORM con Hibernate y Spring Data JPA para operaciones de datos eficientes.
+            - Inyección de dependencias para construir componentes modulares y testeables.
+            - Front-ends en Angular con gestión de estado reactiva, observables, routing y arquitectura basada en componentes.
+      - company: MERCURY TFS
+        role: { en: Development Engineer / Java Developer / Web Application, es: Development Engineer / Java Developer / Web Application }
+        dates: { en: Mar 2016 – May 2017, es: Mar 2016 – May 2017 }
+        summary:
+          en: Contributed to the development of a secure and modular eBusiness platform for Foreign Trade.
+          es: Participación en el desarrollo de una plataforma eBusiness segura y modular para comercio exterior.
+        bullets:
+          en:
+            - "Tech stack: Java, Spring (MVC, Security, Batch, JPA, AOP), Maven, Hibernate (JPQL, JDBC), Oracle, JavaScript, and ExtJS."
+          es:
+            - "Stack tecnológico: Java, Spring (MVC, Security, Batch, JPA, AOP), Maven, Hibernate (JPQL, JDBC), Oracle, JavaScript y ExtJS."
+    honors: true
